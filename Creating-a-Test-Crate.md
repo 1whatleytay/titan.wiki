@@ -208,7 +208,12 @@ UnitDevice::test(|| {
     .expect("One of the tests failed!")
 ```
 
-If you want to take more control over your assembly app, you can build the binary yourself and mount regions for your keyboard and display into the binary:
+You can also use `Binary` to configure a UnitDevice. The advantage main advantages of using binaries is that:
+
+ - The assembler is only invoked once to build the Binary for multiple tests.
+ - You can configure memory regions in the binary before creating a UnitDevice (like a display or keyboard).
+
+To build the binary yourself and mount regions for your keyboard and display into the binary:
 
 ```rust
 // Use the `binary` method on UnitDevice to build a binary.
